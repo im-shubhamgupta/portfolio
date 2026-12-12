@@ -400,7 +400,7 @@ const resumeSection = {
 
 const contactInfo = {
   title: emoji("Let's Connect"),
-  href: "https://api.whatsapp.com/send?phone=7004083341&text=Hi%20Shubham",
+  href: "https://api.whatsapp.com/send?phone=917004083341&text=Hi%20Shubham",
   subtitle:
     "Open to **AI-enabled backend** roles at product companies. Let's discuss architecture, SaaS, or **LLM-powered** products.",
   number: "+91 7004083341",

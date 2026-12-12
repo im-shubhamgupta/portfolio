@@ -1,4 +1,4 @@
-import React, {useContext} from "react";
+import React, {useContext, useState} from "react";
 import Headroom from "react-headroom";
 import "./Header.scss";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
@@ -15,6 +15,8 @@ import {
 
 function Header() {
   const {isDark} = useContext(StyleContext);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const closeMenu = () => setIsMenuOpen(false);
 
   const navItems = [
     aboutSection.display && {href: "#about", label: "About"},
@@ -29,13 +31,23 @@ function Header() {
   return (
     <Headroom className="headroom-fixed">
       <header className={isDark ? "dark-menu header" : "header"}>
-        <a href="#greeting" className="logo">
+        <a href="#greeting" className="logo" onClick={closeMenu}>
           <span className="grey-color">&lt;</span>
           <span className="logo-name">{greeting.username.split(" ")[0]}</span>
           <span className="grey-color">/&gt;</span>
         </a>
-        <input className="menu-btn" type="checkbox" id="menu-btn" />
-        <label className="menu-icon" htmlFor="menu-btn">
+        <input
+          className="menu-btn"
+          type="checkbox"
+          id="menu-btn"
+          checked={isMenuOpen}
+          onChange={event => setIsMenuOpen(event.target.checked)}
+        />
+        <label
+          className="menu-icon"
+          htmlFor="menu-btn"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+        >
           <span className={isDark ? "navicon navicon-dark" : "navicon"} />
         </label>
         <ul className={isDark ? "dark-menu menu" : "menu"}>
@@ -46,6 +58,7 @@ function Header() {
                 className={item.highlight ? "nav-resume" : undefined}
                 target={item.newTab ? "_blank" : undefined}
                 rel={item.newTab ? "noopener noreferrer" : undefined}
+                onClick={closeMenu}
               >
                 {item.label}
               </a>
