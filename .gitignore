@@ -29,3 +29,5 @@ public/blogs.json
 intro-interview.md
 project-setup.txt
 new_project-setup.txt
+# personal notes (kept local, not for the public repo)
+/docs/notes/
