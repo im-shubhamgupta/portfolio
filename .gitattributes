@@ -5,4 +5,11 @@
 *.png binary
 *.webp binary
 *.woff binary
+*.woff2 binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.avif binary
+*.pdf binary
 

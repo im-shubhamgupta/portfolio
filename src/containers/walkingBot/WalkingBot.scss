@@ -1,0 +1,246 @@
+@import "../../_globalColor";
+
+.walking-bot {
+  position: fixed;
+  left: 0;
+  bottom: 6px;
+  z-index: 98;
+  width: 64px;
+  will-change: transform;
+}
+
+.walking-bot-button {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 12px rgba(37, 99, 235, 0.25));
+  transition: transform 0.2s ease;
+}
+
+.walking-bot-button:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.walking-bot-button:focus-visible {
+  outline: 2px solid $accentPrimary;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.walking-bot-svg {
+  display: block;
+  overflow: visible;
+  transition: transform 0.3s ease;
+}
+
+.walking-bot-svg.facing-left {
+  transform: scaleX(-1);
+}
+
+/* SVG parts rotate around their own top-center */
+.bot-leg,
+.bot-arm {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+}
+
+.bot-upper {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.bot-shadow {
+  fill: rgba(15, 23, 42, 0.18);
+}
+
+.bot-antenna {
+  fill: #f472b6;
+  animation: botGlow 1.6s ease-in-out infinite;
+}
+
+.bot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: botBlink 4s infinite;
+}
+
+.bot-heart {
+  animation: botGlow 2s ease-in-out infinite;
+}
+
+/* Walking animations */
+.is-walking .bot-leg-left,
+.is-walking .bot-arm-right {
+  animation: botSwing 0.6s ease-in-out infinite alternate;
+}
+
+.is-walking .bot-leg-right,
+.is-walking .bot-arm-left {
+  animation: botSwing 0.6s ease-in-out infinite alternate-reverse;
+}
+
+.is-walking .bot-upper {
+  animation: botBob 0.3s ease-in-out infinite alternate;
+}
+
+/* Wave while the menu is open */
+.is-open .bot-arm-right {
+  transform-origin: 50% 0%;
+  animation: botWave 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes botSwing {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes botBob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes botWave {
+  from {
+    transform: rotate(-150deg);
+  }
+  to {
+    transform: rotate(-190deg);
+  }
+}
+
+@keyframes botBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes botGlow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Speech bubble */
+.walking-bot-bubble {
+  position: absolute;
+  bottom: 92px;
+  left: 0;
+  width: max-content;
+  max-width: 220px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border-bottom-left-radius: 4px;
+  background: $lightBackground1;
+  border: 1px solid $accentBorder;
+  box-shadow: 0 10px 30px $lightBoxShadowDarker;
+  color: $textColor;
+  font-size: 0.9rem;
+  animation: botPop 0.25s ease-out;
+}
+
+.walking-bot-bubble.on-left {
+  left: auto;
+  right: 0;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 4px;
+}
+
+.walking-bot-text {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.walking-bot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.walking-bot-links a {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: $accentSoft;
+  border: 1px solid $accentBorder;
+  color: $accentPrimary;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.walking-bot-links a:hover {
+  background: $accentPrimary;
+  color: #ffffff;
+}
+
+@keyframes botPop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dark-mode .walking-bot-bubble {
+  background: $darkBoxShadow;
+  color: $textColorDark;
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.dark-mode .walking-bot-links a {
+  color: $accentPrimaryDark;
+}
+
+.dark-mode .walking-bot-links a:hover {
+  color: #ffffff;
+}
+
+.dark-mode .bot-shadow {
+  fill: rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+  .walking-bot {
+    bottom: 2px;
+  }
+
+  .walking-bot-svg {
+    width: 48px;
+    height: 60px;
+  }
+
+  .walking-bot-bubble {
+    bottom: 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walking-bot *,
+  .walking-bot *::before {
+    animation: none !important;
+  }
+}

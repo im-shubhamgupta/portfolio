@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="640" viewBox="0 0 820 640" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="640" fill="#ffffff"/>
+
+  <text x="410" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Portfolio — how the page is built</text>
+  <text x="410" y="58" text-anchor="middle" font-size="13" fill="#64748b">Left: React file flow · Right (grey): the Laravel equivalent</text>
+
+  <!-- Main flow -->
+  <g font-size="14">
+    <rect x="60" y="80" width="300" height="56" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="210" y="104" text-anchor="middle" font-weight="700" fill="#0f172a">public/index.html</text>
+    <text x="210" y="123" text-anchor="middle" font-size="12" fill="#475569">empty page shell with &lt;div id="root"&gt;</text>
+
+    <rect x="60" y="168" width="300" height="56" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="210" y="192" text-anchor="middle" font-weight="700" fill="#0f172a">src/index.js</text>
+    <text x="210" y="211" text-anchor="middle" font-size="12" fill="#475569">entry point — puts &lt;App /&gt; into #root</text>
+
+    <rect x="60" y="256" width="300" height="56" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="210" y="280" text-anchor="middle" font-weight="700" fill="#0f172a">src/App.js</text>
+    <text x="210" y="299" text-anchor="middle" font-size="12" fill="#475569">root wrapper — loads &lt;Main /&gt;</text>
+
+    <rect x="60" y="344" width="300" height="56" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="210" y="368" text-anchor="middle" font-weight="700" fill="#1e3a8a">src/containers/Main.js</text>
+    <text x="210" y="387" text-anchor="middle" font-size="12" fill="#1e40af">lists every section, in page order</text>
+
+    <rect x="60" y="432" width="300" height="56" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="210" y="456" text-anchor="middle" font-weight="700" fill="#1e3a8a">src/containers/&lt;Section&gt;/</text>
+    <text x="210" y="475" text-anchor="middle" font-size="12" fill="#1e40af">Greeting, About, Experience, Awards…</text>
+
+    <rect x="60" y="520" width="300" height="56" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="210" y="544" text-anchor="middle" font-weight="700" fill="#0f172a">src/components/&lt;Piece&gt;/</text>
+    <text x="210" y="563" text-anchor="middle" font-size="12" fill="#475569">Button, ExperienceCard, ContactForm…</text>
+  </g>
+
+  <g stroke="#64748b" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="210" y1="136" x2="210" y2="164"/>
+    <line x1="210" y1="224" x2="210" y2="252"/>
+    <line x1="210" y1="312" x2="210" y2="340"/>
+    <line x1="210" y1="400" x2="210" y2="428"/>
+    <line x1="210" y1="488" x2="210" y2="516"/>
+  </g>
+
+  <!-- Data + style side boxes -->
+  <rect x="430" y="400" width="200" height="76" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="530" y="428" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">src/portfolio.js</text>
+  <text x="530" y="447" text-anchor="middle" font-size="12" fill="#5b21b6">ALL text &amp; content</text>
+  <text x="530" y="464" text-anchor="middle" font-size="12" fill="#5b21b6">(edit here to change words)</text>
+  <line x1="430" y1="450" x2="364" y2="458" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrowViolet)"/>
+  <text x="397" y="444" text-anchor="middle" font-size="11" fill="#7c3aed">reads</text>
+
+  <rect x="430" y="500" width="200" height="58" rx="10" fill="#fff7ed" stroke="#f97316"/>
+  <text x="530" y="524" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">*.scss next to each .js</text>
+  <text x="530" y="543" text-anchor="middle" font-size="12" fill="#9a3412">look &amp; layout</text>
+  <line x1="430" y1="529" x2="364" y2="470" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <rect x="430" y="300" width="200" height="76" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="530" y="325" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">_globalColor.scss</text>
+  <text x="530" y="343" text-anchor="middle" font-size="12" fill="#166534">site colours</text>
+  <text x="530" y="362" text-anchor="middle" font-size="12" fill="#166534">.env → secret keys</text>
+
+  <!-- Laravel equivalents -->
+  <g font-size="12" fill="#94a3b8" font-style="italic">
+    <text x="660" y="112">≈ public/index.php</text>
+    <text x="660" y="200">≈ bootstrap / kernel</text>
+    <text x="660" y="288">≈ app layout</text>
+    <text x="660" y="376">≈ routes/web.php</text>
+    <text x="660" y="442">≈ Model / database</text>
+    <text x="660" y="464">≈ Controller (section)</text>
+    <text x="660" y="552">≈ Blade partials</text>
+  </g>
+  <line x1="640" y1="80" x2="640" y2="580" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="410" y="616" text-anchor="middle" font-size="12" fill="#64748b">No server: `npm run build` turns this into static files that Vercel serves. One page — menu links (#awards) just scroll.</text>
+</svg>

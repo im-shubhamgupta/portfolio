@@ -5,6 +5,8 @@ env:
   REACT_APP_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This is automatically set by Github Actions
   USE_GITHUB_DATA: "true"
   MEDIUM_USERNAME: "saadpasta" # Change this to your medium username
+  REACT_APP_WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }} # Add in repo Settings → Secrets → Actions
+  REACT_APP_GA_ID: "G-2Z4FM6F99Z" # Google Analytics 4 Measurement ID (public, visible in page source)
 on:
   workflow_dispatch:
   push:
