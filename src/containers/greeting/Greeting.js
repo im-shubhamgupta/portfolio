@@ -6,6 +6,7 @@ import Button from "../../components/button/Button";
 import {greeting, socialMediaLinks, isHireable} from "../../portfolio";
 import StyleContext from "../../contexts/StyleContext";
 import {renderBold, toDriveDownloadUrl} from "../../utils";
+import {trackEvent} from "../../analytics";
 
 export default function Greeting() {
   const {isDark} = useContext(StyleContext);
@@ -77,6 +78,7 @@ export default function Greeting() {
                     href={greeting.resumeLink}
                     newTab={true}
                     variant="outline"
+                    onClick={() => trackEvent("resume_view")}
                   />
                 )}
                 {greeting.resumeLink && (
@@ -85,6 +87,7 @@ export default function Greeting() {
                     href={toDriveDownloadUrl(greeting.resumeLink)}
                     newTab={true}
                     variant="outline"
+                    onClick={() => trackEvent("resume_download")}
                   />
                 )}
               </div>

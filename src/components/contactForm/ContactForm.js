@@ -1,5 +1,6 @@
 import React, {useState} from "react";
 import "./ContactForm.scss";
+import {trackEvent} from "../../analytics";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = process.env.REACT_APP_WEB3FORMS_ACCESS_KEY;
@@ -82,6 +83,7 @@ export default function ContactForm({isDark, fallbackEmail, title, subtitle}) {
       if (response.ok && result && result.success) {
         setStatus("success");
         setForm(EMPTY_FORM);
+        trackEvent("contact_form_submit");
       } else {
         setStatus("error");
         setErrorMessage(

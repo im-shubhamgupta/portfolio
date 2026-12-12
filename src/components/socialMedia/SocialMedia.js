@@ -1,13 +1,22 @@
 import React from "react";
 import "./SocialMedia.scss";
 import {socialMediaLinks} from "../../portfolio";
+import {trackEvent} from "../../analytics";
+
+// Reports which profile was clicked, e.g. "github" from "icon-button github"
+const handleClick = event => {
+  const link = event.target.closest("a.icon-button");
+  if (link) {
+    trackEvent("social_click", {platform: link.classList[1] || "unknown"});
+  }
+};
 
 export default function socialMedia() {
   if (!socialMediaLinks.display) {
     return null;
   }
   return (
-    <div className="social-media-div">
+    <div className="social-media-div" onClick={handleClick}>
       {socialMediaLinks.github ? (
         <a
           href={socialMediaLinks.github}
