@@ -360,7 +360,7 @@ const achievementSection = {
       subtitle:
         "Hindustan Infotech Computer Training Centre — object-oriented programming and core CS fundamentals. Scored 87% (Grade A).",
       image: require("./assets/images/logo/cpp-logo.png"),
-      imageAlt: "C++ Programming Certificate",
+      imageAlt: "C++ logo",
       footerLink: [
         {
           name: "View Certificate",

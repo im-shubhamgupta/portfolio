@@ -47,7 +47,7 @@ export default function StartupProject() {
                   <div className="project-image">
                     <img
                       src={project.image}
-                      alt={project.projectName}
+                      alt={`${project.projectName.split(" — ")[0]} logo`}
                       className="card-image"
                     />
                   </div>

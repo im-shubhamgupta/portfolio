@@ -199,3 +199,19 @@
 .dark-menu .logo .grey-color {
   color: $accentPrimaryDark;
 }
+
+/* Resume link stands out in the menu */
+.header li a.nav-resume {
+  color: $accentPrimary;
+  font-weight: 600;
+  border: 1px solid $accentBorder;
+}
+
+.header li a.nav-resume:hover {
+  background-color: $accentSoft;
+}
+
+.dark-menu li a.nav-resume {
+  color: $accentPrimaryDark !important;
+  border-color: rgba(96, 165, 250, 0.35);
+}

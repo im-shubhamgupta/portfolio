@@ -23,7 +23,7 @@ export default function EducationCard({school}) {
             <img
               className="education-logo"
               src={school.logo}
-              alt={school.schoolName}
+              alt={`${school.schoolName} logo`}
             />
           )}
           <div>

@@ -41,7 +41,14 @@ function Header() {
         <ul className={isDark ? "dark-menu menu" : "menu"}>
           {navItems.map((item, i) => (
             <li key={i}>
-              <a href={item.href}>{item.label}</a>
+              <a
+                href={item.href}
+                className={item.highlight ? "nav-resume" : undefined}
+                target={item.newTab ? "_blank" : undefined}
+                rel={item.newTab ? "noopener noreferrer" : undefined}
+              >
+                {item.label}
+              </a>
             </li>
           ))}
           <li className="theme-toggle-item">

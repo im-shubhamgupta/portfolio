@@ -98,7 +98,7 @@ export default function Greeting() {
                 <div className="profile-image-frame">
                   <img
                     src={greeting.profileImage}
-                    alt={greeting.username}
+                    alt={`${greeting.username}, ${greeting.roleTitle}`}
                     className="profile-image"
                   />
                 </div>
