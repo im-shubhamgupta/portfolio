@@ -41,8 +41,8 @@ const aboutSection = {
   stats: [
     {value: "4.5+", label: "Years Experience"},
     {value: "10+", label: "Products & Projects"},
-    {value: "7+", label: "Core Technologies"},
-    {value: "50+", label: "APIs Built"}
+    {value: "10+", label: "Core Technologies"},
+    {value: "Up to 30%", label: "Faster Response Times"}
   ],
   coreTechnologies: [
     "PHP",
@@ -65,6 +65,7 @@ const aboutSection = {
     // Hidden until the user is ready to show RAG again:
     // "RAG (Retrieval-Augmented Generation)",
     "OpenAI, Claude & Gemini APIs",
+    "MCP (Model Context Protocol)",
     "MariaDB Vector Search",
     "Prompt Engineering",
     "Structured Outputs & Function Calling",
@@ -76,7 +77,7 @@ const aboutSection = {
     "REST API design & third-party integrations",
     "MySQL schema design & query optimization",
     "DynamoDB & cloud-ready data modeling",
-    "Laravel & Node.js/Express microservices",
+    "Node.js microservices & modular Laravel architecture",
     "Authentication, webhooks & payment gateways",
     "Scalable architecture & system maintainability",
     "**LLM-powered features & AI integration** into existing products",
@@ -171,12 +172,16 @@ const workExperiences = {
       companylogo: require("./assets/images/logo/talentrack-logo.avif"),
       href: "https://talentrack.in",
       date: "February 2025 – Present",
-      desc: "**AI-focused** backend development for India's leading MECA (Media, Entertainment, Creative & Advertising) marketplace connecting brands with agencies, freelancers, and creators.",
+      desc: "Backend developer on a content marketplace CRM connecting brands, agencies, and artists — architecture, security, and **AI integration**.",
       descBullets: [
-        "Built **LLM-powered content features** using **OpenAI, Claude, and Gemini APIs**",
-        "Implemented **embedding-based semantic search** with **MariaDB vector storage**",
-        "Developed **AI matching and recommendations** connecting brands with the right talent",
-        "Ship features faster using **AI-assisted development**, alongside Laravel APIs for core marketplace workflows"
+        "Integrated **LLM-powered services** (**OpenAI, Claude, Gemini**) for **content generation, AI seller recommendations, vendor matching, scoring, and rationale generation**",
+        "Built an **AI assistant for the CRM** that answers team questions in plain language by fetching the relevant data",
+        "Built **MCP (Model Context Protocol) tools** that connect Talentrack's marketplace data to **Claude**, including **Claude Artifacts**",
+        "Built **embedding-based semantic search** with **MariaDB vector storage**",
+        "Member of the backend code-review team, reviewing **AI-generated code** for correctness, security, and maintainability before release",
+        "Designed a **modular Laravel architecture** with a fine-grained **role-based permission system (RBAC)**",
+        "**Hardened security**: fixed **Broken Access Control**, brute-force and clickjacking issues; added **API request signatures** and encrypted auto-login tokens",
+        "Optimized SQL queries and caching for **up to 30% faster response times**"
       ]
     },
     {
@@ -185,11 +190,13 @@ const workExperiences = {
       href: "https://rjs.in/",
       companylogo: require("./assets/images/logo/rjs-logo3.jpg"),
       date: "July 2023 – January 2025",
-      desc: "Full-cycle backend work on mobile and web products for a Kolkata-based product studio.",
+      desc: "Backend developer across Node.js microservices and PHP platforms — APIs, caching, automation, and data sync.",
       descBullets: [
-        "Built REST APIs and admin backends supporting games and consumer apps",
-        "Integrated third-party services and optimized MySQL-backed features",
-        "Delivered production fixes and feature releases in agile sprints"
+        "Worked on backend services for **Satvic Movement**, an e-commerce platform on **Node.js microservices** with **AWS Lambda, EC2, DynamoDB, and S3**",
+        "Built **multi-level approval workflows** with role-based validation for **Bazaloni** (PHP, MySQL)",
+        "Designed **REST APIs** with **Memcache caching** to cut response latency",
+        "Built **Google Sheets ↔ DynamoDB data sync** and a **GST billing system** for B2B and B2C",
+        "Automated recurring tasks with **dynamic cron jobs**"
       ]
     },
     {
@@ -198,11 +205,13 @@ const workExperiences = {
       href: "https://isoftcare.com/",
       companylogo: require("./assets/images/logo/isoft-logo.png"),
       date: "August 2022 – June 2023",
-      desc: "Delivered custom web solutions for client products across domains.",
+      desc: "Built SaaS and CRM backends for clients in education, manufacturing, and e-commerce.",
       descBullets: [
-        "Implemented Laravel/PHP modules for client SaaS and internal tools",
-        "Designed database schemas and CRUD flows for business operations",
-        "Supported deployments and post-release maintenance"
+        "Led end-to-end backend of **Abhigya**, a **multi-tenant SaaS** letting multiple schools manage students, teachers, subjects, and attendance",
+        "Designed **RBAC** and **multi-tenant data separation** with Laravel and MySQL",
+        "Built inventory, order-workflow, and **dynamic QR-label** modules for the **Harrison Locks** sales & inventory CRM",
+        "Integrated **SMS and WhatsApp APIs** for notifications",
+        "Worked on product listing and cart features for **PhindBooks**, a book e-commerce site, and **handled communication and delivery with the Dubai-based client**"
       ]
     },
     {
@@ -211,10 +220,12 @@ const workExperiences = {
       href: "https://www.jharkhanditsolutions.com/",
       companylogo: require("./assets/images/logo/jis-web-logo.png"),
       date: "May 2022 – July 2022",
-      desc: "Web development internship building foundational backend and CMS features.",
+      desc: "**Full-stack** internship on live client projects — PHP and Node.js backends, React.js frontends, and WordPress sites.",
       descBullets: [
-        "Contributed to PHP/Laravel features for client websites",
-        "Learned production practices: Git, code review, and bug fixing"
+        "Worked on a **School Management System** for a live client",
+        "Built a project in **React.js** and created its **REST APIs**",
+        "Built and maintained client websites on **WordPress**",
+        "Integrated **Razorpay, CCAvenue, and Stripe** with webhook validation, signature verification, and transaction-status handling"
       ]
     }
   ]
@@ -232,17 +243,18 @@ const bigProjects = {
   projects: [
     {
       image: require("./assets/images/logo/talentrack-logo.avif"),
-      projectName: "Talentrack — AI-Powered Talent Marketplace",
+      projectName: "Talentrack — AI-Powered Content Marketplace",
       category: "AI · SaaS Marketplace",
       projectDesc:
-        "Talent marketplace connecting brands with creators and agencies. I built **AI features** end to end — **LLM-generated content**, **embedding-based semantic search**, and **AI talent matching** using **OpenAI, Claude, and Gemini** with **MariaDB vector search**.",
+        "Content marketplace connecting brands with agencies and artists. I built **AI features** end to end — **LLM-generated content**, **semantic search**, **AI seller recommendations and vendor matching**, a **CRM AI assistant**, and **MCP tools** connecting marketplace data to **Claude** — using **OpenAI, Claude, and Gemini** with **MariaDB vector search**.",
       tags: [
         "PHP",
         "Laravel",
+        "Node.js",
         "OpenAI",
         "Claude",
         "Gemini",
-        "Embeddings",
+        "MCP",
         "MariaDB Vector"
       ],
       footerLink: [{name: "Visit Website", url: "https://talentrack.in/"}]
@@ -253,7 +265,7 @@ const bigProjects = {
       category: "E-commerce · Health & Wellness",
       projectDesc:
         "E-commerce platform for a large online wellness community. I worked on its backend — Node.js microservices running on AWS Lambda and EC2, with DynamoDB and S3 for data and storage.",
-      tags: ["Node.js", "Microservices", "AWS Lambda", "EC2", "DynamoDB", "S3"],
+      tags: ["Node.js", "Microservices", "AWS Lambda", "EC2", "DynamoDB", "S3", "Razorpay"],
       footerLink: [{name: "Visit Website", url: "https://satvicmovement.org/"}]
     },
     {
@@ -261,16 +273,16 @@ const bigProjects = {
       projectName: "Bazaloni CRM",
       category: "SaaS · CRM",
       projectDesc:
-        "Built the backend of a CRM that runs tea auction and trade operations across India — sales, purchase, and inventory workflows, with role-based access for each team.",
+        "Built the backend of a CRM that runs tea auction and trade operations across India — sales, purchase, and inventory workflows, with multi-level approvals and role-based access for each team.",
       tags: ["PHP", "MySQL", "REST APIs", "RBAC"],
       footerLink: [{name: "Visit Website", url: "http://www.bazaloni.com/"}]
     },
     {
       image: require("./assets/images/logo/abhigya-logo.png"),
-      projectName: "Institute Management System",
+      projectName: "Abhigya — Institute Management SaaS",
       category: "SaaS · EdTech",
       projectDesc:
-        "Built a complete institute management system — admissions, fees, attendance, timetables, and reports — replacing manual paperwork for the admin team.",
+        "Led end-to-end backend of Abhigya, a multi-tenant SaaS where multiple schools manage students, teachers, subjects, and attendance — with role-based logins and reports for each institute.",
       tags: [
         "PHP",
         "Laravel",
@@ -286,8 +298,16 @@ const bigProjects = {
       projectName: "PhindBooks",
       category: "E-commerce",
       projectDesc:
-        "Developed the e-commerce backend for a Dubai-based online and retail bookstore — product catalog, categories, and order flows.",
-      tags: ["PHP", "MySQL", "E-commerce"],
+        "Developed the e-commerce backend for a Dubai-based online and retail bookstore — product catalog, categories, and shopping cart.",
+      tags: [
+        "Core PHP",
+        "MVC",
+        "MySQL",
+        "JavaScript",
+        "jQuery / AJAX",
+        "Bootstrap",
+        "Payment Gateway"
+      ],
       footerLink: [{name: "Visit Website", url: "https://phindbooks.ae/"}]
     },
     {
@@ -296,7 +316,14 @@ const bigProjects = {
       category: "Operations SaaS",
       projectDesc:
         "Built a hotel management system that automates reservations, check-in/out, billing, and room inventory for hotel staff.",
-      tags: ["PHP", "MySQL", "Workflows"],
+      tags: [
+        "Core PHP",
+        "MVC",
+        "MySQL",
+        "JavaScript",
+        "jQuery / AJAX",
+        "Bootstrap"
+      ],
       footerLink: [
         {
           name: "View Demo",
