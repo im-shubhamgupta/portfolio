@@ -175,9 +175,10 @@ const workExperiences = {
       desc: "Backend developer on a content marketplace CRM connecting brands, agencies, and artists — architecture, security, and **AI integration**.",
       descBullets: [
         "Integrated **LLM-powered services** (**OpenAI, Claude, Gemini**) for **content generation, AI seller recommendations, vendor matching, scoring, and rationale generation**",
+        "Built a **Gemini-based AI WhatsApp assistant** that automates creator outreach, with **guardrails** and **human escalation**",
         "Built an **AI assistant for the CRM** that answers team questions in plain language by fetching the relevant data",
         "Built **MCP (Model Context Protocol) tools** that connect Talentrack's marketplace data to **Claude**, including **Claude Artifacts**",
-        "Built **embedding-based semantic search** with **MariaDB vector storage**",
+        "Built **embedding-based semantic search** using **OpenAI embeddings** and **MariaDB vector storage**, ranked by cosine similarity with category, location, and expertise filters",
         "Member of the backend code-review team, reviewing **AI-generated code** for correctness, security, and maintainability before release",
         "Designed a **modular Laravel architecture** with a fine-grained **role-based permission system (RBAC)**",
         "**Hardened security**: fixed **Broken Access Control**, brute-force and clickjacking issues; added **API request signatures** and encrypted auto-login tokens",
