@@ -4,6 +4,9 @@ import emoji from "react-easy-emoji";
 import splashAnimation from "./assets/lottie/splashAnimation";
 
 const PUBLIC = process.env.PUBLIC_URL || "";
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
+const RESUME_DRIVE_LINK =
+  "https://drive.google.com/file/d/1dlE0FpIMPZ3bCXYnGK3du8jyad8Q2SGY/view?usp=sharing";
 
 const splashScreen = {
   enabled: false,
@@ -25,8 +28,10 @@ const greeting = {
   profileImage: `${PUBLIC}/shubham/sg-white-bg.png`,
   email: "shubhamkumargupta8@gmail.com",
   phone: "+91 7004083341",
-  resumeLink:
-    "https://drive.google.com/file/d/1dlE0FpIMPZ3bCXYnGK3du8jyad8Q2SGY/view?usp=sharing",
+  // Live: /api/resume serves the Google Doc's resume tab as a PDF (see api/resume.js).
+  // Local `npm start` has no /api, so it uses the Drive copy instead.
+  resumeLink: IS_PRODUCTION ? "/api/resume" : RESUME_DRIVE_LINK,
+  resumeDownloadLink: IS_PRODUCTION ? "/api/resume?download=1" : undefined,
   displayGreeting: true
 };
 

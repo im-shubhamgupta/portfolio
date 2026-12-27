@@ -84,7 +84,10 @@ export default function Greeting() {
                 {greeting.resumeLink && (
                   <Button
                     text="Download Resume"
-                    href={toDriveDownloadUrl(greeting.resumeLink)}
+                    href={
+                      greeting.resumeDownloadLink ||
+                      toDriveDownloadUrl(greeting.resumeLink)
+                    }
                     newTab={true}
                     variant="outline"
                     onClick={() => trackEvent("resume_download")}
