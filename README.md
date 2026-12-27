@@ -12,6 +12,13 @@ Built with React. All site content lives in one file, `src/portfolio.js`, and th
   <img src="docs/screenshot.png" alt="Portfolio homepage screenshot" width="900" />
 </p>
 
+## Run project
+
+npm start dev   //run project locally
+npm run dev:api  //download resume
+
+
+
 ## Table of Contents
 - [Sections](#sections)
 - [Features](#features)

@@ -25,6 +25,7 @@
     "start": "node fetch.js && react-scripts start",
     "start:3000": "PORT=3000 node fetch.js && react-scripts start",
     "build": "node fetch.js && react-scripts build",
+    "dev:api": "node scripts/dev-api.js",
     "deploy": "gh-pages -b master -d build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
