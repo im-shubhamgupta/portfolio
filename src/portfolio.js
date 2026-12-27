@@ -26,7 +26,7 @@ const greeting = {
   email: "shubhamkumargupta8@gmail.com",
   phone: "+91 7004083341",
   resumeLink:
-    "https://drive.google.com/file/d/1MP6a2g1WlZ2HX9GUzangMn6N-dIZOAI9/view?usp=sharing",
+    "https://drive.google.com/file/d/1dlE0FpIMPZ3bCXYnGK3du8jyad8Q2SGY/view?usp=sharing",
   displayGreeting: true
 };
 
